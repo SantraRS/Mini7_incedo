@@ -1,0 +1,212 @@
+[
+  {
+    "customer_id": "CUST-001",
+    "name": "Customer 001",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-002",
+    "name": "Customer 002",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-003",
+    "name": "Customer 003",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-004",
+    "name": "Customer 004",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-005",
+    "name": "Customer 005",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-006",
+    "name": "Customer 006",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-007",
+    "name": "Customer 007",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-008",
+    "name": "Customer 008",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-009",
+    "name": "Customer 009",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-010",
+    "name": "Customer 010",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-011",
+    "name": "Customer 011",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-012",
+    "name": "Customer 012",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-013",
+    "name": "Customer 013",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-014",
+    "name": "Customer 014",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-015",
+    "name": "Customer 015",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-016",
+    "name": "Customer 016",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-017",
+    "name": "Customer 017",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-018",
+    "name": "Customer 018",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-019",
+    "name": "Customer 019",
+    "kyc_status": "verified",
+    "risk_flag": true,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-020",
+    "name": "Customer 020",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-021",
+    "name": "Customer 021",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-022",
+    "name": "Customer 022",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-023",
+    "name": "Customer 023",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-024",
+    "name": "Customer 024",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-025",
+    "name": "Customer 025",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-026",
+    "name": "Customer 026",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-027",
+    "name": "Customer 027",
+    "kyc_status": "verified",
+    "risk_flag": true,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-028",
+    "name": "Customer 028",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-029",
+    "name": "Customer 029",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  },
+  {
+    "customer_id": "CUST-030",
+    "name": "Customer 030",
+    "kyc_status": "verified",
+    "risk_flag": false,
+    "account_status": "active"
+  }
+]
