@@ -59,7 +59,7 @@ def test_customer_transaction_and_dispute_read_endpoints() -> None:
     assert transactions.status_code == 200
     assert len(transactions.json()) == 2
     assert disputes.status_code == 200
-    assert len(disputes.json()) == 3
+    assert len(disputes.json()) == 4
 
 
 def test_ticket_and_email_writes_require_and_reuse_idempotency_key() -> None:
@@ -93,6 +93,14 @@ def test_ticket_and_email_writes_require_and_reuse_idempotency_key() -> None:
 def test_slow_chaos_mode_returns_success(monkeypatch) -> None:
     monkeypatch.setenv("CHAOS_SLOW_SECONDS", "0.001")
     response = TestClient(bank_api.app).get("/health", headers={"X-Chaos-Mode": "slow"})
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
+def test_compose_healthcheck_can_disable_environment_chaos(monkeypatch) -> None:
+    monkeypatch.setenv("CHAOS_MODE", "error")
+    response = TestClient(bank_api.app).get("/health", headers={"X-Chaos-Mode": "off"})
 
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}

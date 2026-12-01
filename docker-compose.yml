@@ -28,10 +28,69 @@ services:
       - "8001:8001"
     mem_limit: 256m
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      test: ["CMD", "python", "-c", "import urllib.request; request = urllib.request.Request('http://localhost:8001/health', headers={'X-Chaos-Mode': 'off'}); urllib.request.urlopen(request)"]
       interval: 5s
       timeout: 3s
       retries: 10
+
+  policy-ingest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "app.rag.ingest"]
+    environment:
+      DATABASE_URL: postgresql://dispute:dispute@postgres:5432/disputes
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 1536m
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b-instruct}
+      LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-60}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-256}
+      LLM_NUM_CTX: ${LLM_NUM_CTX:-4096}
+      DATABASE_URL: postgresql://dispute:dispute@postgres:5432/disputes
+      MOCK_BANK_API_URL: http://mock-bank-api:8001
+      LLM_GROUNDEDNESS_ENABLED: ${LLM_GROUNDEDNESS_ENABLED:-false}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mock-bank-api:
+        condition: service_healthy
+      policy-ingest:
+        condition: service_completed_successfully
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  approval-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["streamlit", "run", "ui/approval_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      DISPUTE_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 512m
 
 volumes:
   postgres_data:

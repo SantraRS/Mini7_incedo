@@ -36,6 +36,15 @@
     "amount": 253.0
   },
   {
+    "dispute_id": "DSP-007-04",
+    "customer_id": "CUST-007",
+    "transaction_id": null,
+    "dispute_type": "fee_reversal",
+    "status": "closed",
+    "created_at": "2026-11-10",
+    "amount": 180.0
+  },
+  {
     "dispute_id": "DSP-008-01",
     "customer_id": "CUST-008",
     "transaction_id": null,

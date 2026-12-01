@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     llm_provider: str = "ollama"
     llm_base_url: str = "http://localhost:11434/v1"
     llm_model: str = "qwen2.5:3b-instruct"
+    llm_fallback_model: str = ""
+    llm_groundedness_enabled: bool = False
     llm_api_key: str = "ollama"
     llm_timeout_seconds: float = 60.0
     llm_max_tokens: int = 256
