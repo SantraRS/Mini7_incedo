@@ -11,6 +11,7 @@ COPY app ./app
 COPY data ./data
 COPY evals ./evals
 COPY ui ./ui
+COPY .streamlit ./.streamlit
 
 # The demo embeds policies on CPU; install the official CPU build before the
 # project dependency set so pip does not pull unused CUDA runtime packages.

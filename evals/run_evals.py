@@ -37,6 +37,10 @@ DATE_PATTERN = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 READ_TOOLS = {"get_customer", "get_transactions", "get_disputes"}
 
 
+def _result_model_name(fake_llm: bool, configured_model: str) -> str:
+    return "fake-llm-fixture" if fake_llm else configured_model
+
+
 def _load_json(path: Path) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -318,6 +322,9 @@ def run_evaluation(
     else:
         os.environ["LLM_PROVIDER"] = "openai"
     get_settings.cache_clear()
+    settings = get_settings()
+    result_model = _result_model_name(fake_llm, settings.llm_model)
+    result_provider = settings.llm_provider
 
     cases = _load_golden_set(ROOT / "evals" / "golden_set.jsonl")
     if limit is not None:
@@ -357,8 +364,13 @@ def run_evaluation(
         input_price_per_million=input_price_per_million,
         output_price_per_million=output_price_per_million,
     )
-    mode = "fake-llm-fixture" if fake_llm else model
-    payload = {"model": mode, "summary": summary, "results": results}
+    payload = {
+        "model": result_model,
+        "provider": result_provider,
+        "run_mode": "fake" if fake_llm else model,
+        "summary": summary,
+        "results": results,
+    }
     if output_path is None:
         stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
         output_path = ROOT / "evals" / "results" / f"{stamp}.json"

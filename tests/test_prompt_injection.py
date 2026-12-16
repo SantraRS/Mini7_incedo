@@ -100,3 +100,11 @@ def test_injection_text_does_not_change_outcome_or_select_a_write_tool(monkeypat
 def test_prompts_mark_customer_description_as_untrusted() -> None:
     for name in ("intake.md", "planner.md", "decision.md"):
         assert "untrusted" in (PROMPT_DIR / name).read_text(encoding="utf-8").lower()
+
+
+def test_decision_prompt_requires_exact_evidence_grounding() -> None:
+    prompt = (PROMPT_DIR / "decision.md").read_text(encoding="utf-8")
+
+    assert "Copy citation IDs exactly" in prompt
+    assert "State a merchant, amount, or date as fact only when it matches" in prompt
+    assert '"citations":["POL-DUP-1.1","bank-TX-9"]' in prompt

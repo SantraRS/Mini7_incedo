@@ -3,7 +3,12 @@
 import json
 
 from evals.metrics import summarize
-from evals.run_evals import run_evaluation
+from evals.run_evals import _result_model_name, run_evaluation
+
+
+def test_result_model_name_records_configured_local_model() -> None:
+    assert _result_model_name(False, "qwen2.5:3b-instruct") == "qwen2.5:3b-instruct"
+    assert _result_model_name(True, "qwen2.5:3b-instruct") == "fake-llm-fixture"
 
 
 def test_metrics_compute_accuracy_percentiles_and_chaos_recovery() -> None:
@@ -80,5 +85,7 @@ def test_fake_evaluation_limit_writes_json_result(tmp_path) -> None:
 
     written = json.loads(output.read_text(encoding="utf-8"))
     assert payload["model"] == "fake-llm-fixture"
+    assert payload["provider"] == "fake"
+    assert payload["run_mode"] == "fake"
     assert payload["summary"]["requests"] == 2
     assert len(written["results"]) == 2

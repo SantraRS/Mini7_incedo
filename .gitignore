@@ -7,3 +7,5 @@ __pycache__/
 .ruff_cache/
 *.egg-info/
 evals/results/*.json
+!evals/results/baseline-local*.json
+!evals/results/improved-local.json

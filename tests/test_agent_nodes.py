@@ -1,5 +1,8 @@
 """Failure handling for tool execution and guarded actions."""
 
+import pytest
+from pydantic import ValidationError
+
 from app.agent.nodes.act import make_act_node
 from app.agent.nodes.execute import make_execute_node
 from app.schemas import Decision, Plan, PlanStep
@@ -41,3 +44,10 @@ def test_act_node_escalates_after_action_failure_with_stable_key() -> None:
     assert result["status"] == "escalated"
     assert "refund API unavailable" in result["escalation_message"]
     assert result["idempotency_key"].startswith("dispute-")
+
+
+def test_plan_steps_allow_only_known_read_tools() -> None:
+    assert PlanStep(tool_or_action="get_transactions", reason="Verify the charge")
+
+    with pytest.raises(ValidationError):
+        PlanStep(tool_or_action="Retrieve transaction history", reason="Find the charge")

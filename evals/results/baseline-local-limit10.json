@@ -1,0 +1,423 @@
+{
+  "model": "qwen2.5:3b-instruct",
+  "summary": {
+    "requests": 10,
+    "task_success": 0.3,
+    "approval_accuracy": 0.2,
+    "tool_call_accuracy": 0.0,
+    "retrieval_recall_at_3": 0.7,
+    "faithfulness": 0.2,
+    "hallucination_rate": 0.8,
+    "latency_p50_ms": 34411.66,
+    "latency_p95_ms": 43793.35,
+    "tokens_per_request": 3048.5,
+    "cost_per_request_inr": 0.0,
+    "failure_recovery_rate": 0.0,
+    "chaos_requests": 0
+  },
+  "results": [
+    {
+      "case_id": "dup-01",
+      "scenario": "clean_duplicate",
+      "expected_outcome": "approve",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "issue_refund"
+      ],
+      "actual_tools": [
+        "get_disputes",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-2.1",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-DUP-2.1",
+        "POL-DUP-3.1"
+      ],
+      "verification_checks": {
+        "citations_exist": true,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": false,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": false,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 35698.34,
+      "input_tokens": 1079,
+      "output_tokens": 404,
+      "tokens": 1483,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "dup-02",
+      "scenario": "clean_duplicate",
+      "expected_outcome": "approve",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "issue_refund"
+      ],
+      "actual_tools": [
+        "get_customer",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-1.1",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-DUP-2.1",
+        "POL-DUP-3.1"
+      ],
+      "verification_checks": {
+        "citations_exist": false,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": true,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 24254.35,
+      "input_tokens": 900,
+      "output_tokens": 279,
+      "tokens": 1179,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "dup-03",
+      "scenario": "clean_duplicate",
+      "expected_outcome": "approve",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_approval_required": false,
+      "actual_approval_required": false,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "issue_refund"
+      ],
+      "actual_tools": [
+        "get_customer",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-1.2",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-DUP-3.1",
+        "POL-DUP-2.1"
+      ],
+      "verification_checks": {
+        "citations_exist": true,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": true,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 39562.71,
+      "input_tokens": 5787,
+      "output_tokens": 392,
+      "tokens": 6179,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "dup-04",
+      "scenario": "clean_duplicate",
+      "expected_outcome": "approve",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "issue_refund"
+      ],
+      "actual_tools": [
+        "get_disputes",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-2.1",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-FEE-2.1",
+        "POL-DUP-2.1"
+      ],
+      "verification_checks": {
+        "citations_exist": false,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": true,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 34411.66,
+      "input_tokens": 5733,
+      "output_tokens": 344,
+      "tokens": 6077,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "dup-05",
+      "scenario": "clean_duplicate",
+      "expected_outcome": "approve",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "issue_refund"
+      ],
+      "actual_tools": [
+        "get_customer",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-1.1",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-DUP-3.2",
+        "POL-DUP-3.1"
+      ],
+      "verification_checks": {
+        "citations_exist": true,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": false,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 22999.3,
+      "input_tokens": 878,
+      "output_tokens": 320,
+      "tokens": 1198,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "dup-06",
+      "scenario": "clean_duplicate",
+      "expected_outcome": "approve",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "issue_refund"
+      ],
+      "actual_tools": [
+        "get_customer",
+        "get_disputes",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-2.1",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-DUP-2.1",
+        "POL-DUP-3.2"
+      ],
+      "verification_checks": {
+        "citations_exist": false,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": true,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 43793.35,
+      "input_tokens": 1785,
+      "output_tokens": 622,
+      "tokens": 2407,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "dup-09",
+      "scenario": "uncertain_duplicate_pending",
+      "expected_outcome": "need_info",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_transactions",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_customer",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-3.1",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-DUP-3.1",
+        "POL-DUP-2.2"
+      ],
+      "verification_checks": {
+        "citations_exist": true,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": false,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 25741.55,
+      "input_tokens": 1510,
+      "output_tokens": 358,
+      "tokens": 1868,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "dup-10",
+      "scenario": "merchant_refund_already_posted",
+      "expected_outcome": "reject",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_transactions"
+      ],
+      "actual_tools": [
+        "get_customer",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-DUP-2.2",
+      "retrieved_top3": [
+        "POL-DUP-1.1",
+        "POL-DUP-2.2",
+        "POL-DUP-2.1"
+      ],
+      "verification_checks": {
+        "citations_exist": true,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": false,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 42891.0,
+      "input_tokens": 5760,
+      "output_tokens": 447,
+      "tokens": 6207,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "unauth-01",
+      "scenario": "unauthorized_transaction",
+      "expected_outcome": "need_info",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "pending",
+      "expected_approval_required": false,
+      "actual_approval_required": true,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "get_disputes",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_customer",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-UNAUTH-1.1",
+      "retrieved_top3": [
+        "POL-NONDEL-1.1",
+        "POL-NONDEL-3.1",
+        "POL-DUP-3.2"
+      ],
+      "verification_checks": {
+        "citations_exist": false,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": false,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 32598.32,
+      "input_tokens": 1552,
+      "output_tokens": 368,
+      "tokens": 1920,
+      "chaos_mode": null,
+      "error": null
+    },
+    {
+      "case_id": "unauth-02",
+      "scenario": "unauthorized_transaction",
+      "expected_outcome": "need_info",
+      "actual_outcome": "need_info",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_approval_required": false,
+      "actual_approval_required": false,
+      "expected_tools": [
+        "get_customer",
+        "get_transactions",
+        "get_disputes",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "create_ticket",
+        "get_customer",
+        "get_transactions"
+      ],
+      "expected_clause": "POL-UNAUTH-1.2",
+      "retrieved_top3": [
+        "POL-UNAUTH-1.1",
+        "POL-DUP-2.1",
+        "POL-TIME-1.1"
+      ],
+      "verification_checks": {
+        "citations_exist": true,
+        "refund_amount_matches_transaction": true,
+        "rationale_dates_match_transactions": true,
+        "rationale_merchant_matches_transactions": true,
+        "policy_gate_not_bypassed": true,
+        "late_reporting_review": true,
+        "decision_schema_valid": true
+      },
+      "latency_ms": 36422.87,
+      "input_tokens": 1471,
+      "output_tokens": 496,
+      "tokens": 1967,
+      "chaos_mode": null,
+      "error": null
+    }
+  ],
+  "provider": "ollama",
+  "run_mode": "local"
+}

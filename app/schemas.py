@@ -23,7 +23,7 @@ class DisputeRequest(BaseModel):
 class PlanStep(BaseModel):
     """One ordered action proposed by the planner."""
 
-    tool_or_action: str
+    tool_or_action: Literal["get_customer", "get_transactions", "get_disputes"]
     reason: str
 
 
