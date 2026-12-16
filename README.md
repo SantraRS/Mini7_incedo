@@ -20,7 +20,9 @@
   on its own line. The repository copy is linked below in the meantime.
 -->
 
-**▶ Watch or download the walkthrough:** [Incedo_7_demo.mp4](Incedo_7_demo.mp4)
+**▶ Watch the walkthrough on Google Drive:** [Open demo video](https://drive.google.com/file/d/1eh6z8aM7LLygaM0f-K50wVq_Bjq8NAJp/view?usp=sharing)
+
+**Download the repository copy:** [Incedo_7_demo.mp4](Incedo_7_demo.mp4)
 
 The video covers the assignment, design decisions, a live demonstration, and the evaluation results (approximately 6 minutes).
 
